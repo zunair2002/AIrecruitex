@@ -13,6 +13,9 @@ import {
   Users,
 } from "lucide-react";
 
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import type { ReactNode } from "react";
 import {
   PortalSidebar,
@@ -74,11 +77,8 @@ const navGroups: NavGroup[] = [
   },
 ];
 
-/**
- * Shortcuts in the account card. The HR portal has no profile page — only the
- * candidate role can PATCH /api/auth/profile — so one isn't offered here.
- */
 const accountMenu: NavItem[] = [
+  { href: "/recruiter/profile", label: "My profile", icon: Users },
   {
     href: "/recruiter/notifications",
     label: "Notifications",
@@ -104,5 +104,13 @@ export function RecruiterSidebar() {
 
 /** Responsive portal frame (sidebar / top bar / drawer) for the HR portal. */
 export function RecruiterShell({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const path = usePathname();
+  const router = useRouter();
+  const incomplete = user?.role === "hr" && path !== "/recruiter/profile" && (!user.companyName || !user.phoneNumber || !user.companyLocation);
+  useEffect(() => {
+    if (incomplete) router.replace("/recruiter/profile");
+  }, [incomplete, router]);
+  if (incomplete) return null;
   return <PortalShell portal={RECRUITER_PORTAL}>{children}</PortalShell>;
 }

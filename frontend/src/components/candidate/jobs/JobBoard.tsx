@@ -78,6 +78,7 @@ function JobCard({
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-ink">{job.title}</h3>
+          {job.companyName && <p className="break-words text-sm text-body">{job.companyName}</p>}
           <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
             <Clock3 aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
             Posted {formatDate(job.createdAt)}

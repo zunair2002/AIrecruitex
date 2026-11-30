@@ -104,6 +104,7 @@ export function MyJobsList() {
                     <h2 className="text-base font-semibold text-ink">
                       {job.title}
                     </h2>
+                    {job.companyName && <p className="break-words text-sm text-body">{job.companyName}</p>}
                     <p className="mt-0.5 text-xs text-muted">
                       Posted {formatDate(job.createdAt)}
                     </p>

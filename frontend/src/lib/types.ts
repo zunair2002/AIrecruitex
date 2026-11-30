@@ -90,6 +90,9 @@ export type User = {
 
 /** `toPublicUser()` in auth.controller.ts — note `id`, not `_id`. */
 export type AuthUser = {
+  companyName?: string;
+  phoneNumber?: string;
+  companyLocation?: string;
   id: ObjectId;
   name: string;
   email: string;
@@ -140,6 +143,7 @@ export type JobStatus = "open" | "closed";
 export const JOB_STATUSES: JobStatus[] = ["open", "closed"];
 
 export type Job = {
+  companyName?: string;
   _id: ObjectId;
   /** Populated with `{ name, email }` by the admin content endpoints. */
   hrId: Populated<UserRef>;
